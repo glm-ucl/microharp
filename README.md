@@ -17,7 +17,7 @@ The following applications and tools should be downloaded and installed if not a
 ### Code Download
 The SWC MicroPython binary and the Microharp package are maintained in this repository. Open Git Bash, navigate to your chosen working directory and clone the repository:
 
-`git clone git@github.com:SainsburyWellcomeCentre/microharp.git`
+`git clone git@github.com:glm-ucl/microharp.git`
 
 ### Code Installation
 First, copy the SWC MicroPython binary to your Raspberry Pi Pico. Hold down the BOOTSEL button whilst connecting the USB cable to your PC, in Windows Explorer a drive volume named `RPI-RP2` will appear. Copy `bin/firmware.uf2` from the repository clone to the volume, the drive will then disappear as your Raspberry Pi Pico reboots into MicroPython.
@@ -205,7 +205,7 @@ Note that the Microharp design philosophy is to *not* modify or extend Microharp
 Harp messages from the host are received and validated by `_stream_task`, then posted to a receive message queue for processing by the `HarpDevice` main loop. `LooseEvents` also post messages to the receive queue, providing a mechanism for event processing with minimal interrupt context overhead at the expense of timestamp accuracy. Reception of Harp messages of any type cause register and current timestamp read operations, write messages also cause register write operations to be performed prior to the read. Register and tiemstamp data are formatted for transmission and posted to a transmit message queue. `HarpEvents` also post messages to the transmit queue, providing a mechanism for event processing with minimal latency variation. The transmit message queue is finally emptied by the `HarpDevice` main loop.
 
 ### MicroPython
-A [fork](https://github.com/SainsburyWellcomeCentre/micropython/tree/v1.18-swc) of the MicroPython project with features added to the `rp2` port that provide low level functionality required by Microharp.
+A [fork](https://github.com/glm-ucl/micropython) of the MicroPython project with features added to the `rp2` port that provide low level functionality required by Microharp.
 
 Note that the Microharp design philosophy is to *not* modify or extend MicroPython. Microharp applications are written in Python, but MicroPython is written in C. Application development using a single language and toolchain is preferable to two. Furthermore, to prevent spawning multiple configurations, any modification to MicroPython must be backward compatible with existing Microharp applications.
 
